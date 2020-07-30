@@ -38,7 +38,7 @@
    - _Sentence Mining_ - The act of actively immersing in content and
      creating Anki flash cards for i+1 sentences.
 ** Goals
-   - _Software is focused on maintaining reading momentum. _ - Design
+   - _Software is focused on maintaining reading momentum_ - Design
      decisions should be made such that they emphasize the ability to
      continuously read with minimal break in immersion content.
    - _Quick Dictionary Look-up_ - Users should be able to quickly get
@@ -47,7 +47,7 @@
      able to quickly get pitch information on a target word. That
      pitch information should be accompanied by sound clips for the
      word in question.
-   - _Word entries should be displayed near the target word.  _ - All
+   - _Word entries should be displayed near the target word._ - All
      information should be displayed near the target word such that
      the user does not need to move their eyes far from the sentence.
    - _Ease of sentence mining_ - It should be simple and quick to make
@@ -63,7 +63,7 @@
      sentences should be organized by known words of the user, and by
      the retention rates of that sentence against other users of a
      comparable level.
-   - _Monolingual Transition _ - LangOCR will also provide itself as a
+   - _Monolingual Transition_ - LangOCR will also provide itself as a
      tool for easing learners into the monolingual transition, a
      notably important and difficult step of the MIA process.
    - _Ease of obtaining user corrections for re-training_ - The
