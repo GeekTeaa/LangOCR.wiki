@@ -26,57 +26,51 @@
    method for quick word lockup and sentence mining of visual content
    that is not selectable. 
 ** Glossary 
-   - Active Immersion
-     Immersion based listening or reading where 100% of the learners
-     attention is on the immersion content. 
-   - Target Language
-     The language that the user is trying to acquire. 
-   - Target Word
-     The word that a user is interested in getting information on.
-   - i+1 Sentences
-     A sentence where all words are known by the user excluding a
-     single target word. i+1 sentence can be audio or text based. 
-   - Sentence Mining
-     The act of actively immersing in content and creating Anki flash
-     cards for i+1 sentences.
+   - _Active Immersion_ - Immersion based listening or reading where
+     100% of the learners attention is on the immersion content.
+   - _Target Language_ - The language that the user is trying to
+     acquire.
+   - _Target Word_ - The word that a user is interested in getting
+     information on.
+   - _i+1 Sentences_ - A sentence where all words are known by the
+     user excluding a single target word. i+1 sentence can be audio or
+     text based.
+   - _Sentence Mining_ - The act of actively immersing in content and
+     creating Anki flash cards for i+1 sentences.
 ** Goals
-   - Software is focused on maintaining reading momentum. 
-     Design decisions should be made such that they emphasize the
-     ability to continuously read with minimal break in immersion
-     content.
-   - Quick Dictionary Look-up
-     Users should be able to quickly get a dictionary entry on a target
-     word.
-   - Access to Pitch Information w/ Sound Clips
-     Users should be able to quickly get pitch information on a target
-     word. That pitch information should be accompanied by sound clips
-     for the word in question.
-   - Word entries should be displayed near the target word.  
-     All information should be displayed near the target word such that
-     the user does not need to move their eyes far from the sentence. 
-   - Ease of sentence mining
-     It should be simple and quick to make high quality i+1 sentence
-     cards to the user's specification in Anki.
-   - Monitor Word Frequency
-     LangOCR should be keeping a word database of previously scanned
-     words and known words by the user. See [[https://github.com/kaegi/MorphMan][Morphman]]. 
-   - Monitor user medium
-     Capture the medium where the target words sourced from in a
-     global database.
-   - Example Sentences
-     Target words should be accompanied by example sentences used by
-     that word on the users request. Those sentences should be
-     organized by known words of the user, and by the retention rates
-     of that sentence against other users of a comparable level.
-   - Monolingual Transition 
-     LangOCR will also provide itself as a tool for easing learners into
-     the monolingual transition, a notably important and difficult step
-     of the MIA process. 
-   - Ease of obtaining user corrections for re-training
-     The interface shall allow users to quickly make corrections when
-     the OCR engine is incorrect. This is done either by selecting
-     from a list of look-alike OCR choices, or by getting a drawing
-     from the user.
+   - _Software is focused on maintaining reading momentum. _ - Design
+     decisions should be made such that they emphasize the ability to
+     continuously read with minimal break in immersion content.
+   - _Quick Dictionary Look-up_ - Users should be able to quickly get
+     a dictionary entry on a target word.
+   - _Access to Pitch Information w/ Sound Clips_ - Users should be
+     able to quickly get pitch information on a target word. That
+     pitch information should be accompanied by sound clips for the
+     word in question.
+   - _Word entries should be displayed near the target word.  _ - All
+     information should be displayed near the target word such that
+     the user does not need to move their eyes far from the sentence.
+   - _Ease of sentence mining_ - It should be simple and quick to make
+     high quality i+1 sentence cards to the user's specification in
+     Anki.
+   - _Monitor Word Frequency_ - LangOCR should be keeping a word
+     database of previously scanned words and known words by the
+     user. See [[https://github.com/kaegi/MorphMan][Morphman]].
+   - _Monitor user medium_ - Capture the medium where the target words
+     sourced from in a global database.
+   - _Example Sentences_ - Target words should be accompanied by
+     example sentences used by that word on the users request. Those
+     sentences should be organized by known words of the user, and by
+     the retention rates of that sentence against other users of a
+     comparable level.
+   - _Monolingual Transition _ - LangOCR will also provide itself as a
+     tool for easing learners into the monolingual transition, a
+     notably important and difficult step of the MIA process.
+   - _Ease of obtaining user corrections for re-training_ - The
+     interface shall allow users to quickly make corrections when the
+     OCR engine is incorrect. This is done either by selecting from a
+     list of look-alike OCR choices, or by getting a drawing from the
+     user.
 ** Non-goals 
 ** Future Goals
 *** Mimic or support Yomi-chan
