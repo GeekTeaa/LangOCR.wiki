@@ -18,6 +18,8 @@
    software.
 *** [[https://apps.ankiweb.net/][Anki]]
 *** [[https://massimmersionapproach.com/][Mass Immersion Approach (MIA)]]
+*** MIA Anki Add-ons
+*** Morphman
 ** Overview
    LangOCR is developed in line with the Mass Immersion Approach (MIA)
    methodologies for studying a secondary language via immersion based
@@ -38,76 +40,140 @@
    - _Sentence Mining_ - The act of actively immersing in content and
      creating Anki flash cards for i+1 sentences.
 ** Goals
-   - _Software is focused on maintaining reading momentum_ - Design
+   - Target mediums are ebooks, comics, games, and hardsub video -
+     LangOCR will emphasize common reading immersion sources that
+     where the text is not selectable. These are the use-cases for
+     software operation.
+
+   - Software is focused on maintaining reading momentum - Design
      decisions should be made such that they emphasize the ability to
      continuously read with minimal break in immersion content.
-   - _Quick Dictionary Look-up_ - Users should be able to quickly get
+
+   - Quick Dictionary Look-up - Users should be able to quickly get
      a dictionary entry on a target word.
-   - _Access to Pitch Information w/ Sound Clips_ - Users should be
+
+   - Access to Pitch Information w/ Sound Clips - Users should be
      able to quickly get pitch information on a target word. That
      pitch information should be accompanied by sound clips for the
      word in question.
-   - _Word entries should be displayed near the target word._ - All
+
+   - Word entries should be displayed near the target word. - All
      information should be displayed near the target word such that
      the user does not need to move their eyes far from the sentence.
-   - _Ease of sentence mining_ - It should be simple and quick to make
+
+   - Ease of sentence mining - It should be simple and quick to make
      high quality i+1 sentence cards to the user's specification in
      Anki.
-   - _Monitor Word Frequency_ - LangOCR should be keeping a word
+
+   - Monitor Word Frequency - LangOCR should be keeping a word
      database of previously scanned words and known words by the
      user. See [[https://github.com/kaegi/MorphMan][Morphman]].
-   - _Monitor user medium_ - Capture the medium where the target words
+
+   - Monitor user medium - Capture the medium where the target words
      sourced from in a global database.
-   - _Example Sentences_ - Target words should be accompanied by
+
+   - Example Sentences - Target words should be accompanied by
      example sentences used by that word on the users request. Those
      sentences should be organized by known words of the user, and by
      the retention rates of that sentence against other users of a
      comparable level.
-   - _Monolingual Transition_ - LangOCR will also provide itself as a
+
+   - Monolingual Transition - LangOCR will also provide itself as a
      tool for easing learners into the monolingual transition, a
      notably important and difficult step of the MIA process.
-   - _Ease of obtaining user corrections for re-training_ - The
+
+   - Ease of obtaining user corrections for re-training - The
      interface shall allow users to quickly make corrections when the
      OCR engine is incorrect. This is done either by selecting from a
      list of look-alike OCR choices, or by getting a drawing from the
      user.
+
+   - Coexist with existing tools where possible - We don't want to
+     re-invent work that is already in development without reasonable
+     justification. If there are existing tools that satisfy a
+     requirement, first consider how LangOCR can integrate with that
+     software. 
+
+   - Support third-party software - Focus on interfaces that allow
+     other programs to utilize the power of LangOCR. 
+
 ** Non-goals 
 ** Future Goals
-*** Mimic or support Yomi-chan
-*** Provide users with data refined by user data. 
-** Requirements (Needs Re-evaluation )
-*** The OCR Server shall authenticate users before meaningful transfer can occur. 
-    An API key shall be send given a POST request by the client. That
-    key will be required on all exchanges between the server and said
-    clients. Otherwise, the server will respond with error 401
-    (unauthorized).
-*** The server shall be RESTful
-    This is aimed to enforce simplicity in the protocol, and to allow
-    simply scaling of the server as load requirements are not
-    addressable at this stage.
-*** The server should accept an image encoded in plain text. 
-    This is to keep the protocol approachable by people who are
-    wanting to interact with the OCR server.
-*** Image shall include the command in the same request. 
-    In interest in maintain the REST API structure, the server must be
-    able to accept the image data in the same request that contains
-    the command. The command will tell the server how to handle the
-    incoming data.
-*** The image shall be in format PNG or JPEG. The format shall be defined as part of the command. 
+   - Enable the same features with selectable content - Be able to
+     bypass OCR with the same functionality support. 
+
+   - Provide users with data refined by user data - Use user data such
+     as medium and Anki retention rate to give refined results.
+
+   - Give users suggestion on reading material based on Users data -
+     Given retention rate and skill level relative to other users,
+     give suggestions for optimally leveled content.
+
+   - Proctor a end result of selectable text medium - be able to take
+     a PDF or collection of image files as input, give the users the
+     opportunity to correct the file/s with LangOCR style corrections,
+     then export an output format of selectable text. 
+
+** Existing Solutions
+** Requirements 
+*** Requirements Glossary
+**** image packet
+     A packet that contains a pertinent MIME image type plus meta-data
+     such as image format descriptor, binary size, request type,
+     and/or a session key for the user.
+*** General Requirements
+   - LangOCR shall be written as a separate GUI and Daemon
+     application - LangOCR will be separated into two main components,
+     langocr (GUI application) and langocrd (Daemon application). 
+*** LangOCR GUI (langocr)
+**** ok
+*** 3 - LangOCR Daemon (langocrd)
+**** 3.0
+     langocrd should be an implementation of a RPC server. 
+**** 3.1
+     langorcd should use JSON as it's main communication format.
+**** 3.2
+     Raw binary should use msgpack-rpc with meta-packet data that
+     explains the data format where JSON is not satisfactory.
+**** 3.2
+     langocrd shall accept authentication requests from clients on one
+     of several designated 'authentication ports'. If authentication
+     is successful, the request will respond with a session key that
+     can be used up until session timeout. In the event of session
+     timeout, the user via a request response indicating
+     authentication error.
+**** 3.3
+     All successive requests to langocrd shall include the session key
+     as part of the request.
+**** 3.4
+     Successive requests with the session key should restart the
+     session timeout for that key. 
+**** 3.5
+     langocrd supports BMP, PNG, and JPEG  image formats.
+**** 3.6
+     langocrd shall respond to a request packet with a JSON containing
+     a field with an image id. The image id is saved with langocrd
+     until a timeout occurs and the image becomes invalid.
+**** 
+     
+**** 3.7
+     The server shall be RESTful This is aimed to enforce simplicity
+     in the protocol, and to allow simply scaling of the server as
+     load requirements are not addressable at this stage.
 ** Assumptions
 *** Anki
     Sentences shall be directly mined to Anki
 *** Anki-connect
 * Solutions
-** Existing Solutions
 ** Proposed Design
+*** Software Dependencies
+**** Qt
+**** Pack.io
 *** Architecture Description
 **** Gui Design Description
      (Insert Lots of Pictures Here)
 **** OCR Server
 **** Anki Support (if needed)
-*** Software Dependencies
-**** Qt
 ** API Specification
 *** Command Types
 **** Identify the Regions of text in an image.
