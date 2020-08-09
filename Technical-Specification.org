@@ -141,6 +141,12 @@
       The region describes the text within the region is of a single
       symbol. e.g. a single latin letter, or the symbol '学' would be
       considered a symbol type.
+**** Key Entry
+     A word in which a dictionary entry is requested on. 
+**** Dictionary Entry
+     A dictionary entry is dictionary data for defining a specific
+     word entry with information including part of speech, definition,
+     pronunciation, and tone information. 
 *** 1 - General Requirements
    - LangOCR shall be written as a separate GUI and Daemon
      application - LangOCR will be separated into two main components,
@@ -148,65 +154,109 @@
 *** 2 - LangOCR GUI (langocr)
 **** ok
 *** 3 - LangOCR Daemon (langocrd)
-    NOTE : rbid means "remove because implementation detail"
-**** 3.0
-     langocrd should be an implementation of a RPC server. 
-**** 3.1
-     langorcd should use JSON as it's main communication format.
-**** 3.2
-     Raw binary should use msgpack-rpc with meta-packet data that
-     explains the data format where JSON is not satisfactory.
-**** 3.7
-     The server shall be RESTful This is aimed to enforce simplicity
-     in the protocol, and to allow simply scaling of the server as
-     load requirements are not addressable at this stage.
-**** 
-     langocrd communication should be broken into three main
-     communication types, user authentication, ocr requests, and
-     dictionary requests.
-**** 3.2
-     langocrd shall accept authentication requests from clients. If
-     authentication is successful, the request will respond with a
-     session key that can be used up until session timeout. In the
-     event of session timeout, the client will receive an
-     authentication error.
-**** 3.3
-     All ocr and dictionary requests to langocrd shall include the
-     session key as part of the request.
-**** 3.4
-     Successive requests with the session key should restart the
-     session timeout for that key. 
-**** 3.5
-     langocrd supports BMP, PNG, and JPEG  image formats. 
-**** 3.6
-     langocrd shall respond to a request with an image with JSON
-     containing a field with an image id. The image with it's id is
-     saved with langocrd until a timeout occurs and the image becomes
-     invalid. This event is known as an image request.
-**** 
-     All API requests for a image shall only be valid given a valid
-     image id. An error is issued to the user in the event of an
-     invalid id.
-**** 
-     The image request must be accompanied with a MIME type
-     identifier, and the language of the image's script. If the
-     language is not supported by langocrd, an error must be returned
-     to the client.
-**** 
-     The client may determine the language of the script as 'unknown'
-     in a image request. The client may send a request to langocrd
-     that will be responded to with a suggested language.
-**** 
-     All image decodings must be given in format of a list of possible
-     outputs accompanied with a probability value of how correct the
-     decoding is believed to be.
-**** 
-     langocrd must support a command to return the regions where an
-     image is expected to contain text along with a region
-     type. Region type will include 'block', 'line', and 'symbol'.
+**** General langocrd 
+***** 
+      langocrd should be an implementation of a RPC server. 
+***** 
+      langorcd should use JSON as it's main communication format.
+***** 
+      Raw binary should use msgpack-rpc with meta-packet data that
+      explains the data format where JSON is not satisfactory.
+***** 
+      The server shall be RESTful This is aimed to enforce simplicity
+      in the protocol, and to allow simply scaling of the server as
+      load requirements are not addressable at this stage.
+      (is RESTFUL strictly HTTP?)
+***** 
+      langocrd communication should be broken into three main
+      communication types, user authentication, ocr requests, and
+      dictionary requests.
+***** 
+      langocrd shall accept authentication requests from clients. If
+      authentication is successful, the request will respond with a
+      session key that can be used up until session timeout. In the
+      event of session timeout, the client will receive an
+      authentication error.
+***** 
+      All ocr and dictionary requests to langocrd shall include the
+      session key as part of the request.
+***** 
+      Successive requests with the session key should restart the
+      session timeout for that key. 
+**** OCR specific requirements 
+***** 
+      langocrd supports BMP, PNG, and JPEG image formats. 
+***** 
+      Upon langocrd receiving an image request, langocrd shall respond
+      with JSON containing a field with an image id. The image id is
+      valid until a timeout occurs and the image becomes invalid. The
+      client is notified of this when it tries to use that image id
+      with a failure response.
+***** 
+      All API requests for a image shall only be valid given a valid
+      image id. An error is issued to the user in the event of an
+      invalid id.
+***** 
+      The image request must be accompanied with a MIME type
+      identifier, and the language of the image's script. If the
+      language is not supported by langocrd, an error must be returned
+      to the client.
+***** 
+      The client may determine the language of the script as 'unknown'
+      in a image request. langocrd will then make a guess to the
+      language depicted and will respond given that guessed language.
+***** 
+      The client may send a request to langocrd that will be responded
+      to with a suggested language.
+***** 
+      All image decodings must be given in format of a list of possible
+      outputs accompanied with a probability value of how correct the
+      decoding is believed to be.
+***** 
+      langocrd must support a command to return the regions where an
+      image is expected to contain text along with a region
+      type and region-id. 
+****** Pending decision. 
+       A region is really just another image. Should regions just be
+       treated as another image with an image id? 
+***** 
+      Region types will include 'block', 'line', and 'symbol'.
+***** 
+      langocrd 
+**** Dictionary specific requirements
+***** 
+      All dictionary requests shall include a _definition language_
+      field, and a _known language_ field. The definition language
+      field defines the language that the key entry is in. The
+      known language is the language that the dictionary entry is
+      written in.
+*****  
+      All dictionary requests and responses shall be done using JSON
+      as it's main communication scheme. Exceptions to this rule are
+      binary data which are communicated over FTP.
+****** Pending though
+       is FTP an important specifier, or unnecessary. 
+***** 
+      langocrd shall support, at minimum the following commands as
+      client requests:
+      + Given a word, response with a dictionary entry. 
+      + Given a word and language specifier, respond with a tone
+        information. All tone information is accompanied by a tone id. 
+      + Given a tone id, respond with sound clip of a word said in
+        that tone. A tone-id has a one-to-one relationship with a
+        word, a word's possible tones, and it's sound clip. 
+
+        Examples: 
+        + 橋(はし↓) (hashi↓) and 箸(は↓し) (ha↓shi) have individual tone ids.
+        + 怪しい (あ↑やしい) (a↑yashii) and 怪しい （あやし↓い）
+          (ayashi↓i) have individual tone ids
+      + If the word can be broken up into multiple possible entries,
+        then the command results are made into a list of those
+        possible entries. This applies to all command definitions
+        within this list.
 ** Assumptions
 *** Anki
-    Sentences shall be directly mined to Anki
+    Sentences shall be directly mined to Anki, or to plain-text documents.
 *** Anki-connect
 * Solutions
 ** Proposed Design
