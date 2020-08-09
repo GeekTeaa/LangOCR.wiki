@@ -150,11 +150,20 @@
 *** 1 - General Requirements
    - LangOCR shall be written as a separate GUI and Daemon
      application - LangOCR will be separated into two main components,
-     langocr (GUI application) and langocrd (Daemon application). 
+     langocr (GUI application) and langocrd (Daemon
+     application). langocr-cli is tertiary program used to debug
+     langocrd, and give users a program to test with. 
+****  
+     langocr shall be able to detect or boot-up an instance of
+     langocrd if an instance of langocrd is not running. .
 *** 2 - LangOCR GUI (langocr)
 **** ok
 *** 3 - LangOCR Daemon (langocrd)
 **** General langocrd 
+***** 
+      langocrd shall be cross-platform for Windows, MacOS, and Linux. 
+***** 
+      
 ***** 
       langocrd should be an implementation of a RPC server. 
 ***** 
@@ -183,6 +192,7 @@
 ***** 
       Successive requests with the session key should restart the
       session timeout for that key. 
+      
 **** OCR specific requirements 
 ***** 
       langocrd supports BMP, PNG, and JPEG image formats. 
@@ -259,6 +269,21 @@
       + Given a word, a number _n_ of sentences desired, and a ordering
         method, return a list of example sentences that use the given
         word in order of the ordering method. 
+*** LangOCR CLI (langocr-ctl)
+**** 
+     langocr-ctl shall be used for directly interacting with and
+     debugging the langocrd. 
+**** 
+     langocr-ctl shall cross-platform for Windows, MacOS, and Linux.
+**** 
+     All commands and requests that langocrd supports shall be made by
+     langocr-ctl.
+**** 
+     Flags shall be supported to print raw request information to
+     stdout.
+**** 
+     Flags shall be supported to print human readable information to
+     stdout.
 ** Assumptions
 *** Anki
     Sentences shall be directly mined to Anki, or to plain-text documents.
