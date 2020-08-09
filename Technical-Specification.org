@@ -237,8 +237,10 @@
 ****** Pending though
        is FTP an important specifier, or unnecessary. 
 ***** 
-      langocrd shall support, at minimum the following commands as
-      client requests:
+      langocrd shall support the following commands as client
+      requests. For these commands, if the word can be broken up into
+      multiple possible entries, then the command results are made
+      into a list for each of those possible entries. 
       + Given a word, response with a dictionary entry. 
       + Given a word and language specifier, respond with a tone
         information. All tone information is accompanied by a tone id. 
@@ -250,10 +252,13 @@
         + 橋(はし↓) (hashi↓) and 箸(は↓し) (ha↓shi) have individual tone ids.
         + 怪しい (あ↑やしい) (a↑yashii) and 怪しい （あやし↓い）
           (ayashi↓i) have individual tone ids
-      + If the word can be broken up into multiple possible entries,
-        then the command results are made into a list of those
-        possible entries. This applies to all command definitions
-        within this list.
+***** 
+      langocrd shall support the following commands as client
+      requests. For these commands, a list of possible entries in
+      response is not desired. 
+      + Given a word, a number _n_ of sentences desired, and a ordering
+        method, return a list of example sentences that use the given
+        word in order of the ordering method. 
 ** Assumptions
 *** Anki
     Sentences shall be directly mined to Anki, or to plain-text documents.
