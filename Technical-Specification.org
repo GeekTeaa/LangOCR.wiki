@@ -97,7 +97,6 @@
    - Support third-party software - Focus on interfaces that allow
      other programs to utilize the power of LangOCR. 
 
-** Non-goals 
 ** Future Goals
    - Enable the same features with selectable content - Be able to
      bypass OCR with the same functionality support. 
@@ -114,9 +113,14 @@
      opportunity to correct the file/s with LangOCR style corrections,
      then export an output format of selectable text. 
 
-** Existing Solutions
 ** Requirements 
 *** Requirements Glossary
+**** Main Widget 
+     Refers the main widget where information is housed, and settings
+     can be changed. Made of as a collection of widgets, and options. 
+**** Widget
+     Refers to a widget that is designed to complete one and only one
+     purpose. Widgets are housed within the Main Widget.
 **** Image Packet
      A packet served from a client to be received at the server. The
      packet contains a pertinent MIME image type plus meta-data such
@@ -157,7 +161,17 @@
      langocr shall be able to detect or boot-up an instance of
      langocrd if an instance of langocrd is not running. .
 *** 2 - LangOCR GUI (langocr)
-**** ok
+**** 
+     Widget can be displayed in the Main Widget, or floating outside
+     the main widget.
+****  
+     Widgets should only do one action and one action only. 
+**** 
+     Widgets should be able to be quickly displayed, and removed from
+     view in location relative to the cursor.
+**** 
+     Capture data can be obtained by moving the mouse over text. A
+     capture window will be automatically drawn based on guess where the text bubble begins and ends. 
 *** 3 - LangOCR Daemon (langocrd)
 **** General langocrd 
 ***** 
@@ -284,26 +298,12 @@
 **** 
      Flags shall be supported to print human readable information to
      stdout.
-** Assumptions
-*** Anki
-    Sentences shall be directly mined to Anki, or to plain-text documents.
-*** Anki-connect
 * Solutions
-** Proposed Design
-*** Software Dependencies
-**** Qt
-**** Pack.io
-*** Architecture Description
-**** Gui Design Description
-     (Insert Lots of Pictures Here)
-**** OCR Server
-**** Anki Support (if needed)
+** MockUI
+For an example of the Mock UI, please see doc/ of the main
+repository. You can either view the PDF, or import the file into
+draw.io for modifications or a better viewing experience.
 ** API Specification
-*** Command Types
-**** Identify the Regions of text in an image.
-**** Decode the text from the image
-**** Language Detection
-*** Response Types
-**** Incoming Data Corrupted 
-**** No Text Found in Image
-** Error Handling and Notification
+   And API Specification will be done using doxypress in C++, and will
+   be used for compilation. For more information, check lib/ in the
+   main repository.
